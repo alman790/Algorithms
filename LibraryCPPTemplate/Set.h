@@ -1,21 +1,23 @@
 #ifndef SET_TEMPLATE_H
 #define SET_TEMPLATE_H
 
+#include "vector.h"
+
 template <typename Data>
 class Set {
 private:
     class Item {
-        private:
+    private:
         Data data{};
         bool deleted = false;
 
-        public:
+    public:
 
         Item() = default;
 
         Item(const Data& data) : data(data) {}
 
-        Data& getData() const {
+        const Data& getData() const {
             return data;
         }
 
@@ -27,6 +29,58 @@ private:
             return deleted;
         }
     };
+
+    typedef  Vector<Item> Items;
+
+    class Segment {
+    private:
+        Items items;
+        bool active = false;
+        size_t deletedCount = 0;
+
+    public:
+        
+        Segment() = default;
+
+        Segment(const Items& items, bool active) : items(items), active(active), deletedCount(0) {}
+
+        Items& getItems() {
+            return items;
+        }
+
+        const Items& getItems() const {
+            return items;
+        }
+
+        bool isActive() const {
+            return active;
+        }
+
+        void changeActive() {
+            this->active = !active;
+        }
+
+        size_t getDeletedCount() const {
+            return deletedCount;
+        }
+
+        bool remove(size_t index) {
+            if (items.get(index).isDeleted()) return false;
+
+            items.get(index).markDeleted();
+            deletedCount++;
+
+            return true;
+        }
+
+    };
+
+    typedef  Vector<Segment> Segments;
+
+    Segments white;
+    Segments black;
+
+    size_t count = 0;
 
 public:
     bool insert(const Data& data);
