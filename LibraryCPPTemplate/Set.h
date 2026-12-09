@@ -82,6 +82,37 @@ private:
 
     size_t count = 0;
 
+    void merge(const Items& first, const Items& second, Items& result) {
+
+        result.resize(first.size() + second.size());
+
+        size_t i = 0, j = 0, k = 0;
+
+        while (i < first.size() && j < second.size()) {
+            if (first.get(i).getData() <= second.get(j).getData()) {
+                result.set(k, first.get(i));
+                i++;
+                k++;
+            } else {
+                result.set(k, second.get(j));
+                j++;
+                k++;
+            }
+        }
+
+        while (i < first.size()) {
+            result.set(k, first.get(i));
+            i++;
+            k++;
+        }
+
+        while (j < second.size()) {
+            result.set(k, second.get(j));
+            j++;
+            k++;
+        }
+    }
+
 public:
     bool insert(const Data& data);
 
