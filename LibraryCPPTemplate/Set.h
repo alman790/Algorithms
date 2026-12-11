@@ -114,7 +114,39 @@ private:
     }
 
 public:
-    bool insert(const Data& data);
+    bool insert(const Data& data) {
+
+        if (black.size() == 0) black.resize(1);
+        
+        Item item(data);
+
+        black.get(0).getItems().set(0,item);
+
+        if (!black.get(0).isActive()) black.get(0).changeActive();
+
+        size_t i = 0;
+
+        while (i < white.size() && white.get(i).isActive()) {
+            if (black.size() <= i + 1 ) black.resize(i + 2);
+
+            merge(black.get(i).getItems(), white.get(i).getItems(), black.get(i + 1).getItems());
+
+            black.get(i).changeActive();
+            white.get(i).changeActive();
+
+            if (!black.get(i + 1).isActive()) black.get(i + 1).changeActive();
+
+            i++;
+        }
+
+        if (white.size() <= i) white.resize(i + 1);
+
+        white.get(i) = black.get(i);
+        black.get(i).changeActive();
+
+        count++;
+        return true;
+    } //TODO: include deleted items
 
     bool find(const Data& data);
 
