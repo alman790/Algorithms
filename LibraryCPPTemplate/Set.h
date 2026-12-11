@@ -115,6 +115,7 @@ private:
 
 public:
     bool insert(const Data& data) {
+        if (find(data)) return false;
 
         if (black.size() == 0) black.resize(1);
         
@@ -146,7 +147,7 @@ public:
 
         count++;
         return true;
-    } //TODO: include deleted items
+    }
 
     int binary_search(const Items& items, const Data& data) {
         int left = 0, right = static_cast<int>(items.size()) - 1;
@@ -178,7 +179,22 @@ public:
         return false;
     };
 
-    bool remove(const Data& data);
+    bool remove(const Data& data) {
+        int temp = 0;
+
+        for (size_t i = 0; i < white.size(); i++) {
+            if (!white.get(i).isActive()) continue;
+
+            temp = binary_search(white.get(i).getItems(), data);
+
+            if (temp != -1 && !white.get(i).getItems().get(temp).isDeleted()) {
+                white.get(i).remove(temp);
+                count--;
+                return true;
+            }
+        }
+        return false;
+    }
 
     size_t size() const;
 
