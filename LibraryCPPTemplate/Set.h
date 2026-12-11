@@ -148,7 +148,35 @@ public:
         return true;
     } //TODO: include deleted items
 
-    bool find(const Data& data);
+    int binary_search(const Items& items, const Data& data) {
+        int left = 0, right = static_cast<int>(items.size()) - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (items.get(mid).getData() < data) {
+                left = mid + 1;
+            } else if (items.get(mid).getData() > data) {
+                right = mid - 1;
+            } else {
+                return mid;
+            }
+        }
+        return  -1;
+    }
+
+    bool find(const Data& data) {
+        int temp = 0;
+
+        for (size_t i = 0; i < white.size(); i++) {
+            if (!white.get(i).isActive()) continue;
+            
+            temp = binary_search(white.get(i).getItems(), data);
+
+            if (temp != -1 && !white.get(i).getItems().get(temp).isDeleted()) return true;
+        }
+        return false;
+    };
 
     bool remove(const Data& data);
 
